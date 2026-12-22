@@ -1,6 +1,31 @@
 {
-  "updated_at": "2026-12-22T16:51:35+08:00",
+  "updated_at": "2026-12-22T16:56:33+08:00",
   "items": {
+    "014": {
+      "store": "shopee",
+      "price": 21.19,
+      "original_price": 42.37,
+      "discount_pct": 50,
+      "currency": "SGD",
+      "promo": [
+        "Preferred seller",
+        "4.9 shop rating"
+      ],
+      "shipping_note": "Delivery 29 Dec - 2 Jan",
+      "checked_at": "2026-12-22T15:32:00+08:00",
+      "source_url_kind": "listing"
+    },
+    "015": {
+      "store": "shopee",
+      "price": 40.99,
+      "currency": "SGD",
+      "promo": [
+        "Qi2.2 magnetic"
+      ],
+      "checked_at": "2026-12-22T14:22:00+08:00",
+      "source_url_kind": "portal",
+      "sold_count": 30000
+    },
     "016": {
       "store": "lazada",
       "price": 29.9,
