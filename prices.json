@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T16:49:27+08:00",
+  "updated_at": "2026-12-22T16:51:35+08:00",
   "items": {
     "016": {
       "store": "lazada",
@@ -19,7 +19,17 @@
       "sold_count": 6799,
       "ships_from": "SG",
       "sale_ends_at": "2026-12-24T23:59:00+08:00",
-      "free_shipping": false
+      "free_shipping": false,
+      "options": {
+        "016-shopee": {
+          "store": "shopee",
+          "price": 54.0,
+          "price_from": true,
+          "currency": "SGD",
+          "checked_at": "2026-12-22T15:54:00+08:00",
+          "source_url_kind": "portal"
+        }
+      }
     }
   }
 }
