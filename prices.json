@@ -1,16 +1,25 @@
 {
-  "updated_at": "2026-12-22T16:26:00+08:00",
+  "updated_at": "2026-12-22T16:35:00+08:00",
   "items": {
     "016": {
       "store": "lazada",
-      "price": 29.90,
-      "original_price": 57.00,
+      "price": 29.9,
+      "original_price": 57.0,
       "discount_pct": 48,
       "currency": "SGD",
-      "promo": ["Sale ends 24 Dec", "Extra 5% off"],
+      "promo": [
+        "Sale ends 24 Dec",
+        "Extra 5% off"
+      ],
       "shipping_note": "S$1.99 shipping",
       "checked_at": "2026-12-22T16:15:00+08:00",
-      "source_url_kind": "portal"
+      "source_url_kind": "portal",
+      "rating": 5.0,
+      "review_count": 1871,
+      "sold_count": 6799,
+      "ships_from": "SG",
+      "sale_ends_at": "2026-12-24T23:59:00+08:00",
+      "free_shipping": false
     }
   }
 }
