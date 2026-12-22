@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-22T16:56:33+08:00",
+  "updated_at": "2026-12-22T17:30:50+08:00",
   "items": {
+    "002": {
+      "store": "aliexpress",
+      "price": 12.77,
+      "original_price": 59.31,
+      "discount_pct": 78,
+      "currency": "SGD",
+      "promo": [
+        "New shopper price",
+        "Free shipping"
+      ],
+      "shipping_note": "Delivery 28 Dec - 4 Jan",
+      "checked_at": "2026-12-22T17:30:10+08:00",
+      "source_url_kind": "listing",
+      "rating": 4.4,
+      "review_count": 762,
+      "sold_count": 4000,
+      "free_shipping": true,
+      "options": {
+        "002-budget": {
+          "store": "aliexpress",
+          "price": 8.16,
+          "original_price": 40.83,
+          "discount_pct": 80,
+          "currency": "SGD",
+          "shipping_note": "S$17.85 shipping",
+          "checked_at": "2026-12-22T17:30:30+08:00",
+          "source_url_kind": "listing"
+        }
+      }
+    },
+    "013": {
+      "store": "aliexpress",
+      "price": 24.47,
+      "original_price": 40.78,
+      "discount_pct": 40,
+      "currency": "SGD",
+      "promo": [
+        "Buy 3 get 1% off"
+      ],
+      "shipping_note": "S$6.94 shipping",
+      "checked_at": "2026-12-22T17:29:30+08:00",
+      "source_url_kind": "listing",
+      "rating": 4.9,
+      "sold_count": 5000
+    },
     "014": {
       "store": "shopee",
       "price": 21.19,
