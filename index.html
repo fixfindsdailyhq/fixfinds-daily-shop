@@ -156,6 +156,13 @@
     background:linear-gradient(100deg,#fdeeda,#fde3c8);color:#9a5a12;
     font-weight:800;font-size:.88rem;
     display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  .buy+.buy{margin-top:10px}
+  .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .car::-webkit-scrollbar{display:none}
+  .car>img{flex:0 0 100%;scroll-snap-align:start}
+  .car-dots{position:absolute;right:8px;bottom:10px;display:flex;gap:5px;z-index:2}
+  .car-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,253,248,.7);box-shadow:0 0 0 1px rgba(23,28,46,.25);cursor:pointer}
+  .car-dots button[aria-current="true"]{background:var(--ink);width:18px;border-radius:999px}
   .buy svg{width:15px;height:15px}
 
   .empty{display:none;text-align:center;padding:54px 16px;color:var(--soft);font-weight:700}
@@ -272,21 +279,21 @@
   <div class="grid" id="grid">
 
     <article class="card" data-cat="travel work gifts" data-search="015 15 magnetic wireless power bank 10000mah qi2 qi2.2 phone charger battery magsafe shopee">
-      <figure><img src="p/015/card.jpg" alt="Magnetic wireless power bank, seller listing photo" loading="lazy" />
+      <figure><div class="car" data-images="p/015/card.jpg" tabindex="0" aria-label="Photos of Magnetic Wireless Power Bank"><img src="p/015/card.jpg" alt="Magnetic wireless power bank, seller listing photo" loading="lazy" /></div>
         <span class="badge travel"><i></i>Travel</span><span class="ref">015</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save Magnetic Wireless Power Bank 10000mAh (Qi2.2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
       <div class="card-body"><h3>Magnetic Wireless Power Bank 10000mAh (Qi2.2)</h3><p class="benefit">Snaps on, charges without the cable hunt</p>
         <p class="price-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>Check Shopee for current price <span class="merchant-badge shopee" style="margin-left:auto;padding:2px 8px;border-radius:999px;background:#ee4d2d;color:#fff;font-size:11px;font-weight:700;line-height:1.5">Shopee</span></p>
-        <a class="buy" href="https://s.shopee.sg/50bb2Cr9Q8" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="015-main">Check Shopee</a></div>
+        <a class="buy" href="https://s.shopee.sg/50bb2Cr9Q8" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="015-main">Buy</a></div>
     </article>
 
     <article class="card" data-cat="home" data-search="014 14 16 in 1 vegetable chopper dicer slicer shopee kitchen meal prep salad container 8 blades">
-      <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2Y0ZWZlNiIvPjxyZWN0IHg9IjkwIiB5PSIxOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTMwIiByeD0iMTgiIGZpbGw9IiNjZmU5ZTQiIHN0cm9rZT0iIzFmN2E2ZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHJlY3QgeD0iODAiIHk9IjE1MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjdhNmUiIHN0cm9rZS13aWR0aD0iNiIvPjxnIHN0cm9rZT0iIzFmN2E2ZSIgc3Ryb2tlLXdpZHRoPSI0Ij48bGluZSB4MT0iMTMwIiB5MT0iMTYwIiB4Mj0iMTMwIiB5Mj0iMTg0Ii8+PGxpbmUgeDE9IjE3MCIgeTE9IjE2MCIgeDI9IjE3MCIgeTI9IjE4NCIvPjxsaW5lIHgxPSIyMTAiIHkxPSIxNjAiIHgyPSIyMTAiIHkyPSIxODQiLz48bGluZSB4MT0iMjUwIiB5MT0iMTYwIiB4Mj0iMjUwIiB5Mj0iMTg0Ii8+PGxpbmUgeDE9IjI5MCIgeTE9IjE2MCIgeDI9IjI5MCIgeTI9IjE4NCIvPjwvZz48cmVjdCB4PSIxMTAiIHk9Ijk2IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiNlZTRkMmQiLz48dGV4dCB4PSIyMDAiIHk9IjEyNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2LWluLTE8L3RleHQ+PGcgZmlsbD0iIzdjYzM2YSI+PHJlY3QgeD0iMTMwIiB5PSIyNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgcng9IjQiLz48cmVjdCB4PSIxNzAiIHk9IjI2OCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiByeD0iNCIvPjxyZWN0IHg9IjIxNCIgeT0iMjUwIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIHJ4PSI0Ii8+PC9nPjxnIGZpbGw9IiNmMjlmM2QiPjxyZWN0IHg9IjI1MCIgeT0iMjcwIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIHJ4PSI0Ii8+PHJlY3QgeD0iMTUwIiB5PSIyODYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgcng9IjQiLz48L2c+PC9zdmc+" alt="Illustration of a 16-in-1 vegetable chopper with blade lid and container" loading="lazy" />
+      <figure><div class="car" data-images="p/014/card.jpg" tabindex="0" aria-label="Photos of 16-in-1 Vegetable Chopper"><img src="p/014/card.jpg" alt="16-in-1 vegetable chopper with blades and container, seller listing photo" loading="lazy" /></div>
         <span class="badge home"><i></i>Home</span><span class="ref">014</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save 16-in-1 Vegetable Chopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
       <div class="card-body"><h3>16-in-1 Vegetable Chopper</h3><p class="benefit">Dice, slice and prep in one box</p>
         <p class="price-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>Check Shopee for current price <span class="merchant-badge shopee" style="margin-left:auto;padding:2px 8px;border-radius:999px;background:#ee4d2d;color:#fff;font-size:11px;font-weight:700;line-height:1.5">Shopee</span></p>
-        <a class="buy" href="https://s.shopee.sg/3g6DRPHh5x" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="014-main">Check Shopee</a></div>
+        <a class="buy" href="https://s.shopee.sg/3g6DRPHh5x" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="014-main">Buy</a></div>
     </article>
 
     <article class="card" data-cat="home" data-search="013 13 under sink organiser organizer pull out sliding cabinet kitchen storage small kitchen rack">
@@ -294,8 +301,8 @@
         <span class="badge home"><i></i>Home</span><span class="ref">013</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save Under-Sink Pull-Out Organiser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
       <div class="card-body"><h3>Under-Sink Pull-Out Organiser</h3><p class="benefit">Reach back bottles, measure first</p>
-        <p class="price-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>S$24.48 + S$6.95 shipping</p>
-        <a class="buy" href="https://s.click.aliexpress.com/e/_c3nETt0h" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="013-main">Check AliExpress</a></div>
+        <p class="price-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>S$24.48 + S$6.95 shipping <span class="merchant-badge aliexpress" style="margin-left:auto;padding:2px 8px;border-radius:999px;background:#e62e04;color:#fff;font-size:11px;font-weight:700;line-height:1.5">AliExpress</span></p>
+        <a class="buy" href="https://s.click.aliexpress.com/e/_c3nETt0h" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="013-main">Buy</a></div>
     </article>
 
 
@@ -313,8 +320,8 @@
         <span class="badge home"><i></i>Home</span><span class="ref">002</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save 14-in-1 Vegetable Chopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
       <div class="card-body"><h3>14-in-1 Vegetable Chopper</h3><p class="benefit">Chop onions, no tears</p>
-        <p class="price-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>S$19.55 + S$2.71 shipping</p>
-        <a class="buy" href="https://s.click.aliexpress.com/e/_c4XmH0HX" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-main">Check AliExpress</a> <a class="buy" href="https://s.click.aliexpress.com/e/_c3hRd0lR" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-budget">Budget S$8.17</a></div>
+        <p class="price-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>S$19.55 + S$2.71 shipping <span class="merchant-badge aliexpress" style="margin-left:auto;padding:2px 8px;border-radius:999px;background:#e62e04;color:#fff;font-size:11px;font-weight:700;line-height:1.5">AliExpress</span></p>
+        <a class="buy" href="https://s.click.aliexpress.com/e/_c4XmH0HX" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-main">Buy</a> <a class="buy" href="https://s.click.aliexpress.com/e/_c3hRd0lR" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-budget">Buy budget</a></div>
     </article>
 
     <article class="card" data-cat="home gifts" data-search="005 5 magnetic motion sensor cabinet lights wardrobe shelf night light">
@@ -530,6 +537,7 @@
   apply();
 })();
 </script>
+<script>(function(){document.querySelectorAll('.car[data-images]').forEach(function(car){var list=car.dataset.images.split(',').map(function(x){return x.trim()}).filter(Boolean);var first=car.querySelector('img');var alt=first?first.alt:'';list.slice(1).forEach(function(src,i){var im=document.createElement('img');im.src=src;im.alt=alt+' ('+(i+2)+' of '+list.length+')';im.loading='lazy';car.appendChild(im)});if(list.length<2)return;var dots=document.createElement('div');dots.className='car-dots';list.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1)+' of '+list.length);if(!i)b.setAttribute('aria-current','true');b.addEventListener('click',function(e){e.stopPropagation();car.scrollTo({left:i*car.clientWidth})});dots.appendChild(b)});car.parentNode.appendChild(dots);var cur=function(){return Math.round(car.scrollLeft/Math.max(1,car.clientWidth))};car.addEventListener('scroll',function(){var k=cur();dots.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',i===k?'true':'false')})},{passive:true});car.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();var k=Math.min(list.length-1,Math.max(0,cur()+(e.key==='ArrowRight'?1:-1)));car.scrollTo({left:k*car.clientWidth})})})})();</script>
 <script>const ffLinks015={facebook:'https://s.shopee.sg/A00GzNq7Rp',instagram:'https://s.shopee.sg/50bb2Cr9Q8',tiktok:'https://s.shopee.sg/5frHpQsKE4'};const ffSrc015=new URLSearchParams(location.search).get('utm_source');document.querySelectorAll('a.buy[data-item="015-main"]').forEach(function(a){a.dataset.offer='main';a.href=ffLinks015[ffSrc015]||ffLinks015.instagram});</script>
 <script>const ffLinks014={facebook:'https://s.shopee.sg/8Ks2zxjLvB',instagram:'https://s.shopee.sg/3g6DRPHh5x',tiktok:'https://s.shopee.sg/8AYcngUOm7'};const ffSrc014=new URLSearchParams(location.search).get('utm_source');document.querySelectorAll('a.buy[data-item="014-main"]').forEach(function(a){a.dataset.offer='main';a.href=ffLinks014[ffSrc014]||ffLinks014.instagram});</script>
 <script>const ffLinks={main:{facebook:'https://s.click.aliexpress.com/e/_c4CUEKQh',instagram:'https://s.click.aliexpress.com/e/_c4BiB5TJ',tiktok:'https://s.click.aliexpress.com/e/_c2J4cfZT',youtube:'https://s.click.aliexpress.com/e/_c4FPVXUp'},budget:{facebook:'https://s.click.aliexpress.com/e/_c3xLk3VL',instagram:'https://s.click.aliexpress.com/e/_c4FpsOzP',tiktok:'https://s.click.aliexpress.com/e/_c3hYDeGd',youtube:'https://s.click.aliexpress.com/e/_c3tsMLw5'}};const ffSrc=new URLSearchParams(location.search).get('utm_source');document.querySelectorAll('a.buy[data-item^="002-"]').forEach((a,i)=>{const t=a.dataset.item.endsWith('budget')?'budget':'main';a.dataset.offer=t;if(ffLinks[t][ffSrc])a.href=ffLinks[t][ffSrc]});</script><script>const ffLinks013={facebook:'https://s.click.aliexpress.com/e/_c4MuUgrF',instagram:'https://s.click.aliexpress.com/e/_c3nETt0h',tiktok:'https://s.click.aliexpress.com/e/_c3LOdxBX',youtube:'https://s.click.aliexpress.com/e/_c3GcDTId'};const ffSrc013=new URLSearchParams(location.search).get('utm_source');document.querySelectorAll('a.buy[data-item="013-main"]').forEach(function(a){a.dataset.offer='main';if(ffLinks013[ffSrc013])a.href=ffLinks013[ffSrc013]});</script></body>
