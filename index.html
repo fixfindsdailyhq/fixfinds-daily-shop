@@ -10,133 +10,153 @@
 <link rel="icon" href="img/logo.png" />
 <title>FixFinds Daily</title>
 <style>
-:root{--bg:#FAFAF7;--card:#fff;--ink:#111;--soft:#5B5B5B;--line:#E8E6E1;--acc:#C2410C;--acc-d:#9A3412;--img:#F3F2EE;
---mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.18)}
+:root{--ink:#171c2e;--soft:#675f52;--line:#efe3cb;--teal:#0b7377;--teal-d:#075a5e;--orange:#f2622e;--yellow:#f6c945;--cream:#fdf6e7;--cream-2:#f7ead0;--card:#fffdf8;--peach:#fde3c8;--buy-ink:#83490c;
+--shadow:0 2px 6px rgba(84,58,10,.05),0 14px 30px -14px rgba(84,58,10,.22);--shadow-lg:0 4px 10px rgba(84,58,10,.07),0 24px 44px -16px rgba(84,58,10,.32);
+--font:ui-rounded,"SF Pro Rounded","Nunito","Quicksand","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body{margin:0;color:var(--ink);font:15px/1.4 var(--font);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 420px at 105% -8%,#fde3c8 0,rgba(253,227,200,0) 62%),radial-gradient(700px 360px at -10% 30%,#fbe6d4 0,rgba(251,230,212,0) 60%),var(--cream);background-attachment:fixed;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:10px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+@media(min-width:760px){.wrap{padding:0 28px}}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(253,246,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .topbar .wrap{padding-top:10px;padding-bottom:10px}
-.brandrow{display:flex;align-items:center;gap:10px}
-.logo{width:40px;height:40px;border-radius:11px;flex:none}
+.brandrow{display:flex;align-items:center;gap:10px;min-height:44px}
+.logo{width:44px;height:44px;border-radius:14px;flex:none;box-shadow:0 6px 14px -6px rgba(23,28,46,.55)}
 .brand{line-height:1.15;min-width:0}
-.brand b{font-size:1rem;font-weight:800;white-space:nowrap}.brand b span{color:var(--acc)}
-.brand small{display:block;color:var(--soft);font-size:.75rem;font-weight:600;white-space:nowrap}
-.social{margin-left:auto;display:flex;gap:6px}
-.social a{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card)}
-.social svg{width:15px;height:15px}
-@media(max-width:400px){.social{gap:3px}.social a{width:28px;height:28px}.social svg{width:13px;height:13px}}
+.brand b{font-size:1.06rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap}.brand b span{color:#c2410c}
+.brand small{display:block;color:var(--soft);font-size:.78rem;font-weight:700;white-space:nowrap}
+.social{margin-left:auto;display:none;gap:6px}
+@media(min-width:600px){.social{display:flex}}
+.social a{width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);transition:transform .15s}
+.social a:hover{transform:translateY(-2px);border-color:var(--ink)}
+.social svg{width:17px;height:17px}
 .search{position:relative;margin-top:10px}
-.search>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--soft);pointer-events:none}
-#q{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 44px 0 40px;font-size:1rem;background:var(--card)}
-#q:focus{border-color:var(--ink);outline:none}
-#clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--img);cursor:pointer;display:none}
+.search>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--teal);pointer-events:none}
+#q{width:100%;height:50px;border:2px solid transparent;border-radius:999px;padding:0 50px 0 44px;font-size:1rem;font-weight:600;background:var(--card);box-shadow:var(--shadow)}
+#q:focus{border-color:var(--teal);outline:none}
+#q::placeholder{color:#8f8571;font-weight:500}
+#clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:var(--cream-2);font-size:1.1rem;cursor:pointer;display:none}
 .search.has-text #clear{display:block}
-.chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.85rem;cursor:pointer;min-height:36px}
-.chip svg{width:14px;height:14px}
-.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.hero{padding:22px 2px 4px}
-.hero h1{margin:0 0 6px;font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.02em}
-.hero p{margin:0 0 6px;color:var(--soft)}
-.hero .trust,.micro,.d-trust{font-size:12px;line-height:1.4;color:var(--soft)}
-.section-head{display:flex;align-items:baseline;gap:8px;margin:14px 2px 12px}
-.section-head h2{margin:0;font-size:1.15rem;font-weight:800}
-.count{color:var(--soft);font-size:.8rem;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--sh);cursor:pointer;position:relative}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:0 15px;min-height:44px;font-weight:800;font-size:.88rem;cursor:pointer;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s}
+.chip svg{width:15px;height:15px}
+.chip[data-cat="home"]{background:#dcf1ec;color:#075a5e;box-shadow:none}.chip[data-cat="travel"]{background:#fde3c8;color:#8a3f0c;box-shadow:none}
+.chip[data-cat="gifts"]{background:#fbe0ec;color:#9b2257;box-shadow:none}.chip[data-cat="work"]{background:#e1e9fb;color:#2a4a99;box-shadow:none}
+.chip:active{transform:scale(.95)}
+@media(max-width:420px){.chip{padding:0 13px;font-size:.84rem}.chip svg{display:none}}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 8px 16px -8px rgba(23,28,46,.6)}
+.hero{margin-top:16px;border-radius:26px;overflow:hidden;position:relative;color:#fff;background:linear-gradient(115deg,var(--teal-d) 0%,var(--teal) 42%,#b4561a 80%,#b9471c 100%);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;padding:22px 18px}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 220px at 88% -10%,rgba(246,201,69,.45),transparent 65%)}
+.hero-copy{position:relative;z-index:1;flex:1 1 auto;min-width:0}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.hero-pill i{width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+.hero h1{margin:10px 0 6px;font-size:clamp(1.7rem,6.2vw,2.8rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.hero h1 span{color:var(--yellow)}
+.hero p{margin:0;font-weight:700;font-size:.92rem;color:#fff}
+.collage{position:relative;z-index:1;flex:none;width:36%;max-width:260px;height:150px}
+.collage img{position:absolute;width:62%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:16px;border:4px solid #fff;box-shadow:0 14px 26px -12px rgba(0,0,0,.5)}
+.collage img:nth-child(1){left:0;top:12px;transform:rotate(-7deg)}.collage img:nth-child(2){right:0;top:0;transform:rotate(6deg)}.collage img:nth-child(3){left:24%;bottom:-4px;width:52%;transform:rotate(-2deg)}
+@media(min-width:760px){.hero{padding:34px 38px}.collage{height:210px}}
+.trust{margin:10px 4px 0;font-size:12.5px;line-height:1.45;color:var(--soft);font-weight:600}
+.section-head{display:flex;align-items:baseline;gap:10px;margin:22px 2px 14px}
+.section-head h2{margin:0;font-size:1.28rem;font-weight:900;letter-spacing:-.02em}
+.count{background:var(--cream-2);color:#7a5a12;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-items:stretch}
+@media(min-width:1020px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid #f3e8cf;border-radius:22px;padding:9px 9px 12px;box-shadow:var(--shadow);cursor:pointer;position:relative;min-width:0;transition:transform .18s,box-shadow .18s}
 .card[hidden]{display:none}
-.card.wait{opacity:.7;cursor:default}
-.card.hl{outline:2px solid var(--acc);outline-offset:0}
-.card.hl::before{content:"You came for this";position:absolute;top:-10px;left:14px;z-index:3;background:var(--acc);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
-.card figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--img);aspect-ratio:1}
-.car{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}}
+.card.hl{outline:3px solid var(--orange);outline-offset:1px}
+.card.hl::before{content:"You came for this";position:absolute;top:-11px;left:14px;z-index:3;background:var(--orange);color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px}
+.card figure{margin:0;position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--cream-2);padding:8px}
+.car{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:11px}
 .car::-webkit-scrollbar{display:none}
-.car>img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start}
-.tile{display:none;position:absolute;inset:0;place-content:center;text-align:center;font:700 44px/1 var(--mono);color:#8a877f;padding:16px}
-.tile small{display:block;margin-top:10px;font:600 14px/1.3 -apple-system,Arial,sans-serif;color:var(--soft)}
+.car>img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;background:#fff;scroll-snap-align:start}
+.tile{display:none;position:absolute;inset:8px;border-radius:11px;background:#fff;place-content:center;text-align:center;font:800 40px/1 var(--mono);color:#9a8f78;padding:12px}
+.tile small{display:block;margin-top:10px;font:700 13px/1.3 var(--font);color:var(--soft)}
 .noimg .tile{display:grid}
-.car-dots{position:absolute;right:8px;bottom:10px;display:flex;gap:5px;z-index:2}
-.car-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer}
+.car-dots{position:absolute;right:12px;bottom:12px;display:flex;gap:5px;z-index:2}
+.car-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer}
 .car-dots button[aria-current="true"]{background:var(--ink);width:18px;border-radius:999px}
-.ref{position:absolute;left:8px;top:8px;background:#111;color:#fff;font:700 14px/1 var(--mono);padding:5px 9px;border-radius:999px;z-index:2}
+.ref{position:absolute;left:12px;top:12px;z-index:2;background:rgba(23,28,46,.88);color:#fff;font:800 12.5px/1 var(--mono);padding:6px 10px;border-radius:999px}
 .ref::before{content:"#"}
-.heart{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;z-index:2}
+.heart{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,253,248,.95);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px rgba(23,28,46,.16);transition:transform .15s}
 .heart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
-.heart[aria-pressed="true"] svg{fill:#e23d5c;stroke:#e23d5c}
-.card-body{display:flex;flex-direction:column;flex:1;padding:10px 2px 0}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-.price{color:var(--ink);font-weight:600}
-.chk{color:var(--soft)}
-.store{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.5}
-.store.shopee{color:#B3361C;background:#FDECE8}.store.aliexpress{color:#A82824;background:#FBEAEA}.store.tbc{color:var(--soft);background:#EEECE7}
-.card h3{margin:6px 0 2px;font-size:17px;line-height:22px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.benefit{margin:0;font-size:15px;line-height:21px}
-.best{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--soft)}
-.buy{margin-top:auto;height:48px;border:0;border-radius:12px;width:100%;background:var(--acc);color:#fff;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer}
-.card-body>.buy,.card-body>button.buy{margin-top:12px}
-.card-body .best+.buy,.card-body .benefit+.buy{margin-top:12px}
-.buy:hover{background:var(--acc-d)}
-span.buy{background:none;color:var(--soft);font-size:14px;font-weight:700;height:auto;margin-top:12px;justify-content:flex-start;cursor:default}
-span.buy svg{width:15px;height:15px}
-.micro{margin:6px 0 0;text-align:center}
-.chooser{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45)}
+.heart:active{transform:scale(.88)}
+.heart[aria-pressed="true"]{color:#d1304f}.heart[aria-pressed="true"] svg{fill:#d1304f;stroke:#d1304f}
+.card-body{display:flex;flex-direction:column;flex:1;padding:10px 4px 0;min-width:0}
+.meta{font-size:12px;line-height:19px;color:var(--soft);font-weight:700;min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-variant-numeric:tabular-nums}
+.meta .store{margin-right:5px;vertical-align:1px}
+@media(min-width:600px) and (max-width:1019px){.meta{min-height:19px;-webkit-line-clamp:1}}
+.price{color:var(--ink);font-weight:700}
+.store{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:900;line-height:17px;letter-spacing:.01em}
+.store.shopee{color:#a8321a;background:#fde4dd}.store.aliexpress{color:#9e2420;background:#fbe3e2}
+.card h3{margin:6px 0 0;font-size:15.5px;line-height:20px;font-weight:900;letter-spacing:-.01em;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.benefit{margin:3px 0 0;color:var(--teal);font-weight:800;font-size:13.5px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.best{margin:4px 0 12px;font-size:12.5px;line-height:17px;color:var(--soft);font-weight:600;min-height:34px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.buy{margin-top:auto;min-height:46px;border:0;border-radius:999px;width:100%;background:linear-gradient(100deg,#fdeeda,#fde3c8);color:var(--buy-ink);font-weight:900;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 1.5px #f6d2ad;transition:transform .15s,filter .15s}
+.buy:hover{filter:brightness(.97)}.buy:active{transform:scale(.97)}
+.micro{margin:7px 0 0;text-align:center;font-size:11.5px;line-height:15px;color:var(--soft);font-weight:600}
+.chooser{position:fixed;inset:0;z-index:60;background:rgba(23,28,46,.45)}
 .chooser[hidden]{display:none}
-.ch-panel{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
-@media(min-width:720px){.ch-panel{left:var(--ch-x,50%);top:var(--ch-y,40%);right:auto;bottom:auto;width:300px;border-radius:16px;padding:14px}}
-.ch-head{display:flex;align-items:center;justify-content:space-between}
-.ch-head b{font-size:1rem}
-.ch-close,.d-close{width:36px;height:36px;border:0;border-radius:50%;background:var(--img);font-size:1.3rem;line-height:1;cursor:pointer}
-.buy.opt{margin:0;justify-content:space-between;padding:0 16px;font-size:16px}
+.ch-panel{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-lg)}
+@media(min-width:720px){.ch-panel{left:var(--ch-x,50%);top:var(--ch-y,40%);right:auto;bottom:auto;width:310px;border-radius:20px;padding:14px}}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ch-head b{font-size:1rem;font-weight:900}
+.ch-close,.d-close{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--cream-2);font-size:1.35rem;line-height:1;cursor:pointer}
+.buy.opt{margin:0;justify-content:space-between;padding:0 18px}
 .buy.opt .store{background:#fff}
-.ch-note{margin:0;color:var(--soft);font-size:12px;text-align:center}
-.empty{display:none;text-align:center;padding:48px 16px;color:var(--soft);font-weight:700}
+.ch-note{margin:0;color:var(--soft);font-size:12px;font-weight:600;text-align:center}
+.empty{display:none;text-align:center;padding:48px 16px;color:var(--soft);font-weight:800}
 .empty.show{display:block}
-.empty button{margin-top:14px;border:0;background:var(--ink);color:#fff;font-weight:800;border-radius:12px;padding:12px 22px;cursor:pointer}
-footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 8px;text-align:center;color:var(--soft);font-size:13px}
-footer p{margin:4px 0}footer a{color:var(--acc);font-weight:700}
-.bottomnav{position:fixed;left:50%;transform:translateX(-50%);z-index:30;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 24px));display:flex;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--sh)}
-.bottomnav button{flex:1;border:0;background:none;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;color:var(--soft);font-size:.68rem;font-weight:800;position:relative}
-.bottomnav button svg{width:20px;height:20px}
+.empty button{margin-top:14px;border:0;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:0 24px;min-height:44px;cursor:pointer}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0 8px;text-align:center;color:var(--soft);font-size:13px;font-weight:600}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:800;display:inline-block;padding:13px 4px}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);z-index:30;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 24px));display:flex;background:rgba(255,253,248,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 18px 38px -14px rgba(84,58,10,.45)}
+.bottomnav button{flex:1;min-height:48px;border:0;background:none;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--soft);font-size:.7rem;font-weight:800;position:relative}
+.bottomnav button svg{width:21px;height:21px}
 .bottomnav button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.saved-count{position:absolute;top:2px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--acc);color:#fff;font-size:.64rem;font-weight:900;display:none;place-items:center}
+.saved-count{position:absolute;top:2px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--orange);color:#fff;font-size:.64rem;font-weight:900;display:none;place-items:center}
 .saved-count.show{display:grid}
-.sheet{position:fixed;left:50%;transform:translate(-50%,12px);z-index:29;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.sheet{position:fixed;left:50%;transform:translate(-50%,12px);z-index:29;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:16px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .sheet.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-.sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sheet-head{display:flex;align-items:center;gap:11px;margin-bottom:13px}
 .sheet-head img{width:42px;height:42px;border-radius:12px}
-.sheet-head small{display:block;color:var(--soft);font-size:.78rem}
-.sheet-links{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.sheet-links a{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 2px;color:var(--ink);text-decoration:none;font-size:.7rem;font-weight:800}
-.sheet-links svg{width:18px;height:18px}
-.detail{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:92vh;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink)}
-.detail::backdrop{background:rgba(0,0,0,.5)}
-@media(min-width:720px){.detail{margin:auto;width:520px;border-radius:18px;max-height:88vh}}
+.sheet-head b{display:block;font-weight:900}.sheet-head small{color:var(--soft);font-weight:600;font-size:.78rem}
+.sheet-links{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sheet-links a{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:56px;background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:10px 2px;color:var(--ink);text-decoration:none;font-size:.7rem;font-weight:800}
+.sheet-links svg{width:19px;height:19px}
+.detail{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:92vh;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg)}
+.detail::backdrop{background:rgba(23,28,46,.5)}
+@media(min-width:720px){.detail{margin:auto;width:520px;border-radius:24px;max-height:88vh}}
 .d-in{display:flex;flex-direction:column;max-height:inherit}
-.d-scroll{overflow-y:auto;padding:14px 16px 8px}
+.d-scroll{overflow-y:auto;padding:12px 16px 8px}
 .d-top{display:flex;justify-content:flex-end;margin-bottom:6px}
-.d-car{position:relative;border-radius:12px;overflow:hidden;background:var(--img);aspect-ratio:1;max-height:52vh;margin:0 auto}
+.d-car{position:relative;border-radius:18px;overflow:hidden;background:var(--cream-2);padding:8px;aspect-ratio:1;max-height:50vh;margin:0 auto}
+.d-car .car>img{border-radius:11px}
 .d-car .tile{display:grid}
-.d-count{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
-.d-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px}
+.d-count{position:absolute;right:14px;top:14px;background:rgba(23,28,46,.85);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.d-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,253,248,.95);cursor:pointer;font-size:22px}
 @media(hover:hover) and (min-width:720px){.d-arrow{display:block}}
-.d-prev{left:8px}.d-next{right:8px}
-.d-num{margin:12px 0 0;font:700 14px/1 var(--mono)}
-.detail h2{margin:4px 0 6px;font-size:20px;line-height:25px}
-.d-opts{border:1px solid var(--line);border-radius:12px;margin:12px 0 0;padding:8px 12px}
-.d-opts legend{font-size:13px;font-weight:700;padding:0 4px}
-.d-opts label{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;font-weight:600}
+.d-prev{left:12px}.d-next{right:12px}
+.d-num{margin:12px 0 0;font:800 14px/1 var(--mono);color:var(--soft)}
+.detail h2{margin:4px 0 6px;font-size:20px;line-height:25px;font-weight:900}
+.detail .meta{min-height:0;display:block}
+.detail .benefit{white-space:normal}
+.detail .best{min-height:0;display:block;margin-bottom:0}
+.chk{color:var(--soft);font-weight:600}
+.d-opts{border:1.5px solid var(--line);border-radius:16px;margin:12px 0 0;padding:6px 12px}
+.d-opts legend{font-size:13px;font-weight:800;padding:0 4px}
+.d-opts label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:800}
+.d-opts input{width:20px;height:20px;accent-color:var(--teal)}
 .d-opts label .store{margin-left:auto}
-.d-trust{margin:12px 0 0;padding:10px 12px;background:var(--bg);border-radius:12px}
+.d-trust{margin:12px 0 0;padding:10px 12px;background:var(--cream);border-radius:14px;font-size:12.5px;line-height:1.45;color:var(--soft);font-weight:600}
 .d-bar{position:sticky;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
 .d-bar .buy{margin:0}
-.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:70;background:#111;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;padding:12px 16px;border-radius:16px;font-size:14px;font-weight:700;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MB06GL2X2P"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MB06GL2X2P');const ffq=new URLSearchParams(location.search);window.ffTrack=(e,d={})=>gtag('event',e,{utm_source:ffq.get('utm_source')||'direct',utm_medium:ffq.get('utm_medium')||'',utm_campaign:ffq.get('utm_campaign')||'',utm_content:ffq.get('utm_content')||'',platform:ffq.get('utm_source')||'direct',hook:ffq.get('utm_content')||'',entrypoint:ffq.get('utm_medium')||'',...d});document.addEventListener('DOMContentLoaded',()=>{ffTrack('landing_view');document.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>ffTrack('view_item',{item_id:(c.dataset.search||'').split(' ')[0]}))});document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(){window.ffTrack&&window.ffTrack('click_outbound',{item_id:a.dataset.item,merchant:a.dataset.outbound,offer_type:a.dataset.offer||'main',ship_note:'budget_free_ship_SG_only',upsell:a.dataset.upsell||''})})});document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation()}));const q=document.getElementById('q');if(q)q.addEventListener('change',()=>ffTrack('search',{search_term:q.value}));document.querySelectorAll('[data-cat-filter],.pill,.chip').forEach(b=>b.addEventListener('click',()=>ffTrack('select_category',{category:b.textContent.trim()})))})</script></head>
@@ -158,7 +178,7 @@ footer p{margin:4px 0}footer a{color:var(--acc);font-weight:700}
 
     <form class="search" id="search" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search name or number, e.g. 015" aria-label="Search gadgets" />
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search name or number" aria-label="Search gadgets" />
       <button id="clear" type="button" aria-label="Clear search">&times;</button>
     </form>
 
@@ -174,10 +194,14 @@ footer p{margin:4px 0}footer a{color:var(--acc);font-weight:700}
 
 <main class="wrap">
   <section class="hero" aria-label="FixFinds Daily">
-    <h1>Small fixes, found daily.</h1>
-    <p>Numbered finds that fix everyday annoyances. Tap a number from the video.</p>
-    <p class="trust">We earn a small commission if you buy through our links, at no extra cost to you. Prices and stock are set by the store.</p>
+    <div class="hero-copy">
+      <span class="hero-pill"><i></i>New find daily</span>
+      <h1>Small fixes,<br /><span>found daily.</span></h1>
+      <p>Seen it in a video? Tap its number.</p>
+    </div>
+    <div class="collage" aria-hidden="true"><img src="p/015/card.jpg" width="160" height="160" alt="" /><img src="p/014/card.jpg" width="160" height="160" alt="" /><img src="img/002.jpg" width="130" height="130" alt="" /></div>
   </section>
+  <p class="trust">We earn a small commission if you buy through our links, at no extra cost to you. Prices and stock are set by the store.</p>
 
   <div class="section-head"><h2 id="section-title">Today&rsquo;s finds</h2><span class="count" id="count"></span></div>
   <div class="grid" id="grid">
@@ -185,86 +209,32 @@ footer p{margin:4px 0}footer a{color:var(--acc);font-weight:700}
     <article class="card" data-cat="travel work gifts" data-search="015 15 magnetic wireless power bank 10000mah qi2 qi2.2 phone charger battery magsafe shopee" id="f015" data-num="015" data-images="p/015/card.jpg">
       <figure class=""><div class="car" data-images="p/015/card.jpg" tabindex="0" aria-label="Photos of Magnetic Wireless Power Bank 10000mAh (Qi2.2)"><img src="p/015/card.jpg" width="400" height="400" alt="Magnetic wireless power bank, seller listing photo" loading="eager" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#015<small>Magnetic Wireless Power Bank 10000mAh (Qi2.2)</small></span><span class="ref">015</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save Magnetic Wireless Power Bank 10000mAh (Qi2.2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store shopee">Shopee</span><span class="price">Check Shopee for current price</span></div><h3>Magnetic Wireless Power Bank 10000mAh (Qi2.2)</h3><p class="benefit">Snaps on, charges without the cable hunt</p><p class="best">Best for: Qi2 and MagSafe-compatible phones (Qi2.2 magnetic, 10000mAh)</p>
+      <div class="card-body"><div class="meta"><span class="store shopee">Shopee</span><span class="price">See price on Shopee</span></div><h3>Magnetic Wireless Power Bank 10000mAh (Qi2.2)</h3><p class="benefit">Snaps on, charges without the cable hunt</p><p class="best">Best for: Qi2 and MagSafe-compatible phones (Qi2.2 magnetic, 10000mAh)</p>
         <a class="buy" href="https://s.shopee.sg/50bb2Cr9Q8" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="015-main">Buy</a><p class="micro">Affiliate link &middot; we may earn a commission</p></div>
     </article>
     <article class="card" data-cat="home" data-search="014 14 16 in 1 vegetable chopper dicer slicer shopee kitchen meal prep salad container 8 blades" id="f014" data-num="014" data-images="p/014/card.jpg">
       <figure class=""><div class="car" data-images="p/014/card.jpg" tabindex="0" aria-label="Photos of 16-in-1 Vegetable Chopper"><img src="p/014/card.jpg" width="400" height="400" alt="16-in-1 vegetable chopper with blades and container, seller listing photo" loading="eager" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#014<small>16-in-1 Vegetable Chopper</small></span><span class="ref">014</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save 16-in-1 Vegetable Chopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store shopee">Shopee</span><span class="price">Check Shopee for current price</span></div><h3>16-in-1 Vegetable Chopper</h3><p class="benefit">Dice, slice and prep in one box</p><p class="best">Best for: Dicing and slicing veg straight into the container (8 blades)</p>
+      <div class="card-body"><div class="meta"><span class="store shopee">Shopee</span><span class="price">See price on Shopee</span></div><h3>16-in-1 Vegetable Chopper</h3><p class="benefit">Dice, slice and prep in one box</p><p class="best">Best for: Dicing and slicing veg straight into the container (8 blades)</p>
         <a class="buy" href="https://s.shopee.sg/3g6DRPHh5x" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="014-main">Buy</a><p class="micro">Affiliate link &middot; we may earn a commission</p></div>
     </article>
-    <article class="card" data-cat="home" data-search="013 13 under sink organiser organizer pull out sliding cabinet kitchen storage small kitchen rack" id="f013" data-num="013" data-images="img/013.jpg">
+    <article class="card" data-cat="home" data-search="013 13 under sink organiser organizer pull out sliding cabinet kitchen storage small kitchen rack" id="f013" data-num="013" data-checked="checked 22 Dec" data-images="img/013.jpg">
       <figure class=""><div class="car" data-images="img/013.jpg" tabindex="0" aria-label="Photos of Under-Sink Pull-Out Organiser"><img src="img/013.jpg" width="400" height="400" alt="White two-tier pull-out organiser under a kitchen sink beside the pipe" loading="lazy" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#013<small>Under-Sink Pull-Out Organiser</small></span><span class="ref">013</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save Under-Sink Pull-Out Organiser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store aliexpress">AliExpress</span><span class="price">S$24.48 + S$6.95 shipping</span> <span class="chk">checked 22 Dec</span></div><h3>Under-Sink Pull-Out Organiser</h3><p class="benefit">Reach back bottles, measure first</p><p class="best">Best for: Two-tier pull-out storage under the sink; measure around the pipe first</p>
+      <div class="card-body"><div class="meta"><span class="store aliexpress">AliExpress</span><span class="price">S$24.48 + S$6.95 shipping</span></div><h3>Under-Sink Pull-Out Organiser</h3><p class="benefit">Reach back bottles, measure first</p><p class="best">Best for: Two-tier pull-out storage under the sink; measure around the pipe first</p>
         <a class="buy" href="https://s.click.aliexpress.com/e/_c3nETt0h" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="013-main">Buy</a><p class="micro">Affiliate link &middot; we may earn a commission</p></div>
     </article>
-    <article class="card wait" data-cat="home" data-search="001 1 electric spin scrubber bathroom grout tiles shower cleaning brush" id="f001" data-num="001" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#001<small>Electric Spin Scrubber</small></span><span class="ref">001</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Electric Spin Scrubber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Electric Spin Scrubber</h3><p class="benefit">Scrub grout, zero effort</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card" data-cat="home" data-search="002 2 vegetable chopper kitchen onion meal prep dicer slicer cooking" id="f002" data-num="002" data-images="img/002.jpg">
+    <article class="card" data-cat="home" data-search="002 2 vegetable chopper kitchen onion meal prep dicer slicer cooking" id="f002" data-num="002" data-checked="checked 21 Dec" data-images="img/002.jpg">
       <figure class=""><div class="car" data-images="img/002.jpg" tabindex="0" aria-label="Photos of 14-in-1 Vegetable Chopper"><img src="img/002.jpg" width="400" height="400" alt="Vegetable chopper with diced vegetables in its container" loading="lazy" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#002<small>14-in-1 Vegetable Chopper</small></span><span class="ref">002</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save 14-in-1 Vegetable Chopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store aliexpress">AliExpress</span><span class="price">S$19.55 + S$2.71 shipping</span> <span class="chk">checked 21 Dec</span></div><h3>14-in-1 Vegetable Chopper</h3><p class="benefit">Chop onions, no tears</p><p class="best">Best for: Fast onion and veg dicing for meal prep; main or budget set</p>
+      <div class="card-body"><div class="meta"><span class="store aliexpress">AliExpress</span><span class="price">S$19.55 + S$2.71 shipping</span></div><h3>14-in-1 Vegetable Chopper</h3><p class="benefit">Chop onions, no tears</p><p class="best">Best for: Fast onion and veg dicing for meal prep; main or budget set</p>
         <button class="buy buy-choose" type="button" aria-haspopup="dialog" aria-controls="ch-002" aria-expanded="false" data-chooser="ch-002" data-item-group="002">Buy</button><div class="chooser" id="ch-002" role="dialog" aria-modal="true" aria-labelledby="ch-002-t" hidden><div class="ch-panel"><div class="ch-head"><b id="ch-002-t">14-in-1 Vegetable Chopper</b><button class="ch-close" type="button" aria-label="Close">&times;</button></div><a class="buy opt" href="https://s.click.aliexpress.com/e/_c4XmH0HX" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-main"><span class="opt-l">Main set</span><span class="store aliexpress">AliExpress</span></a><a class="buy opt" href="https://s.click.aliexpress.com/e/_c3hRd0lR" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-budget"><span class="opt-l">Budget set</span><span class="store aliexpress">AliExpress</span></a><p class="ch-note">Affiliate link, same price</p></div></div><p class="micro">Affiliate link &middot; we may earn a commission</p></div>
-    </article>
-    <article class="card wait" data-cat="home gifts" data-search="005 5 magnetic motion sensor cabinet lights wardrobe shelf night light" id="f005" data-num="005" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#005<small>Motion Sensor Cabinet Lights</small></span><span class="ref">005</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Motion Sensor Cabinet Lights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Motion Sensor Cabinet Lights</h3><p class="benefit">Lights itself, hands-free</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card wait" data-cat="travel" data-search="006 6 compression packing cubes travel suitcase luggage organiser" id="f006" data-num="006" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#006<small>Compression Packing Cubes</small></span><span class="ref">006</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Compression Packing Cubes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Compression Packing Cubes</h3><p class="benefit">Pack more, neatly</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card wait" data-cat="travel" data-search="007 7 vacuum travel bags mini pump luggage jacket sweater winter" id="f007" data-num="007" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#007<small>Vacuum Travel Bags + Pump</small></span><span class="ref">007</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Vacuum Travel Bags + Pump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Vacuum Travel Bags + Pump</h3><p class="benefit">Flat-packs bulky clothes</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card wait" data-cat="travel work gifts" data-search="008 8 magnetic power bank wireless charger phone battery magsafe" id="f008" data-num="008" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#008<small>Magnetic Power Bank</small></span><span class="ref">008</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Magnetic Power Bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Magnetic Power Bank</h3><p class="benefit">Snap. Charge. Go.</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card wait" data-cat="gifts home" data-search="009 9 moon lamp night light bedroom bedside glow" id="f009" data-num="009" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#009<small>Moon Lamp</small></span><span class="ref">009</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Moon Lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Moon Lamp</h3><p class="benefit">Calm bedside glow</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card wait" data-cat="gifts" data-search="010 10 3d pen printing filament craft draw art" id="f010" data-num="010" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#010<small>3D Pen</small></span><span class="ref">010</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save 3D Pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>3D Pen</h3><p class="benefit">Draw in 3D</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card wait" data-cat="gifts" data-search="011 11 retro handheld console arcade game portable gaming" id="f011" data-num="011" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#011<small>Retro Handheld Console</small></span><span class="ref">011</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Retro Handheld Console"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Retro Handheld Console</h3><p class="benefit">Pocket retro gaming</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
-    </article>
-    <article class="card wait" data-cat="work" data-search="012 12 heated lunch box electric food warmer office desk meal" id="f012" data-num="012" data-images="">
-      <figure class="noimg"><span class="tile" aria-hidden="true">#012<small>Heated Lunch Box</small></span><span class="ref">012</span>
-        <button class="heart" type="button" aria-pressed="false" aria-label="Save Heated Lunch Box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store tbc">Store TBC</span><span class="price">Check store for price</span></div><h3>Heated Lunch Box</h3><p class="benefit">Hot desk lunch</p>
-        <span class="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Link verifying</span></div>
     </article>
 
   </div>
 
   <div class="empty" id="empty">
-    <span id="empty-text">Nothing found. Try 008.</span><br />
+    <span id="empty-text">Nothing found. Try 015.</span><br />
     <button type="button" id="reset">Show all</button>
   </div>
 
@@ -329,7 +299,7 @@ footer p{margin:4px 0}footer a{color:var(--acc);font-weight:700}
     count.textContent=shown+(shown===1?' find':' finds');
     title.textContent=savedOnly?'Saved finds':"Today\u2019s finds";
     emptyText.textContent=(savedOnly&&savedTotal()===0)
-      ?'No saved finds yet. Tap a heart.':'Nothing found. Try 008.';
+      ?'No saved finds yet. Tap a heart.':'Nothing found. Try 015.';
     empty.classList.toggle('show',shown===0);
     var n=savedTotal();
     savedBadge.textContent=n;
@@ -425,7 +395,7 @@ function open(card){
  if(imgs.length){h+='<div class="car d-track" tabindex="0" aria-label="Photos of '+title.replace(/"/g,'&quot;')+'">'+imgs.map(function(s,i){return '<img src="'+s+'" width="400" height="400" alt="'+title.replace(/"/g,'&quot;')+' photo '+(i+1)+'"'+(i?' loading="lazy"':'')+' onerror="this.remove()">'}).join('')+'</div>';
   if(imgs.length>1)h+='<span class="d-count">1 / '+imgs.length+'</span><button class="d-arrow d-prev" type="button" aria-label="Previous photo">&lsaquo;</button><button class="d-arrow d-next" type="button" aria-label="Next photo">&rsaquo;</button>'}
  else h+='<span class="tile" aria-hidden="true">#'+n+'<small>'+title+'</small></span>';
- h+='</div><p class="d-num">#'+n+'</p><h2 id="d-title">'+title+'</h2><div class="meta">'+card.querySelector('.meta').innerHTML+'</div><p class="benefit">'+card.querySelector('.benefit').innerHTML+'</p>';
+ h+='</div><p class="d-num">#'+n+'</p><h2 id="d-title">'+title+'</h2><div class="meta">'+card.querySelector('.meta').innerHTML+(card.dataset.checked?' <span class="chk">\u00b7 '+card.dataset.checked+'</span>':'')+'</div><p class="benefit">'+card.querySelector('.benefit').innerHTML+'</p>';
  var best=card.querySelector('.best');if(best)h+='<p class="best">'+best.innerHTML+'</p>';
  if(rs.length>1){h+='<fieldset class="d-opts"><legend>Choose an option</legend>'+rs.map(function(a,i){return '<label><input type="radio" name="dopt" value="'+i+'"'+(i?'':' checked')+'> <span>'+(txt(a.querySelector('.opt-l'))||('Option '+(i+1)))+'</span>'+(a.querySelector('.store')?a.querySelector('.store').outerHTML:'')+'</label>'}).join('')+'</fieldset>'}
  if(rs.length)h+='<p class="d-trust">'+(TRUST[store]||'Checkout on the store')+' &middot; Prices and stock are set by the store &middot; Affiliate link, we may earn a commission</p>';
@@ -451,7 +421,7 @@ function toast(s){var d=document.createElement('div');d.className='toast';d.setA
 var m=location.hash.match(/^#(\d{1,3})$/);
 if(m){var n=('00'+m[1]).slice(-3),c=byNum(n);
  if(c){c.classList.add('hl');grid.insertBefore(c,grid.firstChild);history.replaceState(null,'',location.pathname+location.search);history.pushState({ff:n},'','#'+n);open(c)}
- else{history.replaceState(null,'',location.pathname+location.search);toast('Find #'+n+' isn\u2019t live. Here\u2019s today\u2019s drop.')}}
+ else{history.replaceState(null,'',location.pathname+location.search);toast('Find #'+n+' isn\u2019t live yet. Here are today\u2019s finds.')}}
 })();</script>
 </body>
 </html>
