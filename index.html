@@ -88,9 +88,21 @@ button,input{font:inherit;color:inherit}
 .heart:active{transform:scale(.88)}
 .heart[aria-pressed="true"]{color:#d1304f}.heart[aria-pressed="true"] svg{fill:#d1304f;stroke:#d1304f}
 .card-body{display:flex;flex-direction:column;flex:1;padding:12px 13px 0;min-width:0}
-.meta{font-size:12px;line-height:19px;color:var(--soft);font-weight:700;min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-variant-numeric:tabular-nums}
-.meta .store{margin-right:5px;vertical-align:1px}
-@media(min-width:600px){.meta{min-height:19px;-webkit-line-clamp:1}}
+.meta{display:flex;flex-direction:column;gap:3px;height:69px;overflow:hidden;font-size:12px;line-height:18px;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.pb1{display:flex;align-items:center;justify-content:space-between;gap:4px;height:20px;min-width:0}
+.chk2{flex:none;font-size:9.5px;font-weight:600;color:var(--soft);white-space:nowrap;letter-spacing:-.01em}
+.pb1 .store{flex:none;padding:1px 7px}
+.pb2{display:flex;align-items:baseline;gap:6px;height:24px;white-space:nowrap;overflow:hidden;min-width:0}
+.pb2 .price{color:var(--ink);font-weight:800;font-size:12.5px;line-height:24px;overflow:hidden;text-overflow:ellipsis}
+.pnow{color:#b0124f;font-size:18px;line-height:24px;font-weight:900;letter-spacing:-.01em}
+.pwas{color:#6f675a;text-decoration:line-through;font-size:12px;font-weight:600}
+.ppct{display:inline-block;background:#b0124f;color:#fff;font-size:11.5px;font-weight:900;line-height:18px;padding:1px 7px;border-radius:999px}
+.ppct-in{display:none}
+.ppct-img{position:absolute;left:12px;bottom:12px;z-index:2;font-size:13px;padding:3px 9px;box-shadow:0 4px 10px rgba(176,18,79,.3)}
+.pb3{display:flex;flex-wrap:wrap;align-items:center;gap:4px;height:20px;overflow:hidden;min-width:0}
+.promo{flex:none;background:#fde6ef;color:#8f0f41;font-size:11px;font-weight:800;line-height:18px;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.ship{flex:none;font-size:11.5px;line-height:20px;color:var(--soft);font-weight:600;white-space:nowrap}
+.opt-p{margin-left:auto;margin-right:8px;font-weight:900;color:#b0124f}
 .price{color:var(--ink);font-weight:700}
 .store{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:900;line-height:17px;letter-spacing:.01em}
 .store.shopee{color:#a8321a;background:#fde4dd}.store.lazada{color:#1e2f8f;background:#e4e7fb}.store.aliexpress{color:#9e2420;background:#fbe3e2}
@@ -144,7 +156,7 @@ footer p{margin:4px 0}footer a{color:var(--teal);font-weight:800;display:inline-
 .d-prev{left:12px}.d-next{right:12px}
 .d-num{margin:12px 0 0;font:800 14px/1 var(--mono);color:var(--soft)}
 .detail h2{margin:4px 0 6px;font-size:20px;line-height:25px;font-weight:900}
-.detail .meta{min-height:0;display:block}
+.detail .meta{height:auto;gap:4px}.detail .pb2,.detail .pb3{height:auto;flex-wrap:wrap;white-space:normal}.detail .ppct-in{display:inline-block}.detail .pnow{font-size:22px}
 .detail .benefit{white-space:normal}
 .detail .best{min-height:0;display:block;margin-bottom:0}
 .chk{color:var(--soft);font-weight:600}
@@ -209,31 +221,31 @@ footer p{margin:4px 0}footer a{color:var(--teal);font-weight:800;display:inline-
     <article class="card" data-cat="travel work" data-search="016 16 handheld fan jisulife life 7 portable foldable 5000mah usb-c cooling desk neck lazada" id="f016" data-num="016" data-images="img/016-1.jpg,img/016-2.jpg,img/016-3.jpg,img/016-4.jpg,img/016-5.jpg">
       <figure class=""><div class="car" data-images="img/016-1.jpg,img/016-2.jpg,img/016-3.jpg,img/016-4.jpg,img/016-5.jpg" tabindex="0" aria-label="Photos of Handheld Fan with 5000mAh Battery"><img src="img/016-1.jpg" width="400" height="400" alt="JisuLife handheld fan Life 7, seller listing photo" loading="eager" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#016<small>Handheld Fan with 5000mAh Battery</small></span><span class="ref">016</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save Handheld Fan with 5000mAh Battery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store lazada">Lazada</span><span class="price">See price on Lazada</span></div><h3>Handheld Fan with 5000mAh Battery</h3><p class="benefit">Foldable, 5 speeds, about 19 hours a charge</p><p class="best">Best for: Commutes, queues and hot workdays; charges by USB-C</p>
+      <div class="card-body"><div class="meta"><div class="pb1"><span class="store lazada">Lazada</span><span class="chk2"></span></div><div class="pb2"><span class="price">See price on Lazada</span></div><div class="pb3"></div></div><h3>Handheld Fan with 5000mAh Battery</h3><p class="benefit">Foldable, 5 speeds, about 19 hours a charge</p><p class="best">Best for: Commutes, queues and hot workdays; charges by USB-C</p>
         <a class="buy" href="https://s.lazada.sg/s.t9nXP?t=p-i0-s0&amp;sub_id1=ff016&amp;sub_id2=direct" target="_blank" rel="nofollow sponsored noopener" data-outbound="lazada" data-item="016-main" data-offer="lazada">Buy</a></div>
     </article>
     <article class="card" data-cat="travel work gifts" data-search="015 15 magnetic wireless power bank 10000mah qi2 qi2.2 phone charger battery magsafe shopee" id="f015" data-num="015" data-images="p/015/card.jpg">
       <figure class=""><div class="car" data-images="p/015/card.jpg" tabindex="0" aria-label="Photos of Magnetic Wireless Power Bank 10000mAh (Qi2.2)"><img src="p/015/card.jpg" width="400" height="400" alt="Magnetic wireless power bank, seller listing photo" loading="eager" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#015<small>Magnetic Wireless Power Bank 10000mAh (Qi2.2)</small></span><span class="ref">015</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save Magnetic Wireless Power Bank 10000mAh (Qi2.2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store shopee">Shopee</span><span class="price">See price on Shopee</span></div><h3>Magnetic Wireless Power Bank 10000mAh (Qi2.2)</h3><p class="benefit">Snaps on, charges without the cable hunt</p><p class="best">Best for: Qi2 and MagSafe-compatible phones (Qi2.2 magnetic, 10000mAh)</p>
+      <div class="card-body"><div class="meta"><div class="pb1"><span class="store shopee">Shopee</span><span class="chk2"></span></div><div class="pb2"><span class="price">See price on Shopee</span></div><div class="pb3"></div></div><h3>Magnetic Wireless Power Bank 10000mAh (Qi2.2)</h3><p class="benefit">Snaps on, charges without the cable hunt</p><p class="best">Best for: Qi2 and MagSafe-compatible phones (Qi2.2 magnetic, 10000mAh)</p>
         <a class="buy" href="https://s.shopee.sg/50bb2Cr9Q8" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="015-main">Buy</a></div>
     </article>
     <article class="card" data-cat="home" data-search="014 14 16 in 1 vegetable chopper dicer slicer shopee kitchen meal prep salad container 8 blades" id="f014" data-num="014" data-images="p/014/card.jpg">
       <figure class=""><div class="car" data-images="p/014/card.jpg" tabindex="0" aria-label="Photos of 16-in-1 Vegetable Chopper"><img src="p/014/card.jpg" width="400" height="400" alt="16-in-1 vegetable chopper with blades and container, seller listing photo" loading="eager" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#014<small>16-in-1 Vegetable Chopper</small></span><span class="ref">014</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save 16-in-1 Vegetable Chopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store shopee">Shopee</span><span class="price">See price on Shopee</span></div><h3>16-in-1 Vegetable Chopper</h3><p class="benefit">Dice, slice and prep in one box</p><p class="best">Best for: Dicing and slicing veg straight into the container (8 blades)</p>
+      <div class="card-body"><div class="meta"><div class="pb1"><span class="store shopee">Shopee</span><span class="chk2"></span></div><div class="pb2"><span class="price">See price on Shopee</span></div><div class="pb3"></div></div><h3>16-in-1 Vegetable Chopper</h3><p class="benefit">Dice, slice and prep in one box</p><p class="best">Best for: Dicing and slicing veg straight into the container (8 blades)</p>
         <a class="buy" href="https://s.shopee.sg/3g6DRPHh5x" target="_blank" rel="nofollow sponsored noopener" data-outbound="shopee" data-item="014-main">Buy</a></div>
     </article>
     <article class="card" data-cat="home" data-search="013 13 under sink organiser organizer pull out sliding cabinet kitchen storage small kitchen rack" id="f013" data-num="013" data-checked="checked 22 Dec" data-images="img/013.jpg">
       <figure class=""><div class="car" data-images="img/013.jpg" tabindex="0" aria-label="Photos of Under-Sink Pull-Out Organiser"><img src="img/013.jpg" width="400" height="400" alt="White two-tier pull-out organiser under a kitchen sink beside the pipe" loading="lazy" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#013<small>Under-Sink Pull-Out Organiser</small></span><span class="ref">013</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save Under-Sink Pull-Out Organiser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store aliexpress">AliExpress</span><span class="price">S$24.48 + S$6.95 shipping</span></div><h3>Under-Sink Pull-Out Organiser</h3><p class="benefit">Reach back bottles, measure first</p><p class="best">Best for: Two-tier pull-out storage under the sink; measure around the pipe first</p>
+      <div class="card-body"><div class="meta"><div class="pb1"><span class="store aliexpress">AliExpress</span><span class="chk2"></span></div><div class="pb2"><span class="price">S$24.48</span></div><div class="pb3"><span class="ship">+ S$6.95 shipping</span></div></div><h3>Under-Sink Pull-Out Organiser</h3><p class="benefit">Reach back bottles, measure first</p><p class="best">Best for: Two-tier pull-out storage under the sink; measure around the pipe first</p>
         <a class="buy" href="https://s.click.aliexpress.com/e/_c3nETt0h" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="013-main">Buy</a></div>
     </article>
     <article class="card" data-cat="home" data-search="002 2 vegetable chopper kitchen onion meal prep dicer slicer cooking" id="f002" data-num="002" data-checked="checked 21 Dec" data-images="img/002.jpg">
       <figure class=""><div class="car" data-images="img/002.jpg" tabindex="0" aria-label="Photos of 14-in-1 Vegetable Chopper"><img src="img/002.jpg" width="400" height="400" alt="Vegetable chopper with diced vegetables in its container" loading="lazy" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()" /></div><span class="tile" aria-hidden="true">#002<small>14-in-1 Vegetable Chopper</small></span><span class="ref">002</span>
         <button class="heart" type="button" aria-pressed="false" aria-label="Save 14-in-1 Vegetable Chopper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button></figure>
-      <div class="card-body"><div class="meta"><span class="store aliexpress">AliExpress</span><span class="price">S$19.55 + S$2.71 shipping</span></div><h3>14-in-1 Vegetable Chopper</h3><p class="benefit">Chop onions, no tears</p><p class="best">Best for: Fast onion and veg dicing for meal prep; main or budget set</p>
+      <div class="card-body"><div class="meta"><div class="pb1"><span class="store aliexpress">AliExpress</span><span class="chk2"></span></div><div class="pb2"><span class="price">S$19.55</span></div><div class="pb3"><span class="ship">+ S$2.71 shipping</span></div></div><h3>14-in-1 Vegetable Chopper</h3><p class="benefit">Chop onions, no tears</p><p class="best">Best for: Fast onion and veg dicing for meal prep; main or budget set</p>
         <button class="buy buy-choose" type="button" aria-haspopup="dialog" aria-controls="ch-002" aria-expanded="false" data-chooser="ch-002" data-item-group="002">Buy</button><div class="chooser" id="ch-002" role="dialog" aria-modal="true" aria-labelledby="ch-002-t" hidden><div class="ch-panel"><div class="ch-head"><b id="ch-002-t">14-in-1 Vegetable Chopper</b><button class="ch-close" type="button" aria-label="Close">&times;</button></div><a class="buy opt" href="https://s.click.aliexpress.com/e/_c4XmH0HX" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-main"><span class="opt-l">Main set</span><span class="store aliexpress">AliExpress</span></a><a class="buy opt" href="https://s.click.aliexpress.com/e/_c3hRd0lR" target="_blank" rel="nofollow sponsored noopener" data-outbound="aliexpress" data-item="002-budget"><span class="opt-l">Budget set</span><span class="store aliexpress">AliExpress</span></a><p class="ch-note">Affiliate link, same price</p></div></div></div>
     </article>
 
@@ -404,7 +416,7 @@ function open(card){
  else h+='<span class="tile" aria-hidden="true">#'+n+'<small>'+title+'</small></span>';
  h+='</div><p class="d-num">#'+n+'</p><h2 id="d-title">'+title+'</h2><div class="meta">'+card.querySelector('.meta').innerHTML+(card.dataset.checked?' <span class="chk">\u00b7 '+card.dataset.checked+'</span>':'')+'</div><p class="benefit">'+card.querySelector('.benefit').innerHTML+'</p>';
  var best=card.querySelector('.best');if(best)h+='<p class="best">'+best.innerHTML+'</p>';
- if(rs.length>1){h+='<fieldset class="d-opts"><legend>Choose an option</legend>'+rs.map(function(a,i){return '<label><input type="radio" name="dopt" value="'+i+'"'+(i?'':' checked')+'> <span>'+(txt(a.querySelector('.opt-l'))||('Option '+(i+1)))+'</span>'+(a.querySelector('.store')?a.querySelector('.store').outerHTML:'')+'</label>'}).join('')+'</fieldset>'}
+ if(rs.length>1){h+='<fieldset class="d-opts"><legend>Choose an option</legend>'+rs.map(function(a,i){return '<label><input type="radio" name="dopt" value="'+i+'"'+(i?'':' checked')+'> <span>'+(txt(a.querySelector('.opt-l'))||('Option '+(i+1)))+'</span>'+(a.querySelector('.opt-p')?'<span class="opt-p">'+txt(a.querySelector('.opt-p'))+'</span>':'')+(a.querySelector('.store')?a.querySelector('.store').outerHTML:'')+'</label>'}).join('')+'</fieldset>'}
  if(rs.length)h+='<p class="d-trust">'+(TRUST[store]||'Checkout on the store')+' &middot; Prices and stock are set by the store</p>';
  h+='</div><div class="d-bar">'+(rs.length?'<button class="buy d-buy" type="button">Buy</button><p class="micro">Affiliate link &middot; we may earn a commission</p>':'<span class="buy">Link verifying</span>')+'</div>';
  din.innerHTML=h;
@@ -429,6 +441,33 @@ var m=location.hash.match(/^#(\d{1,3})$/);
 if(m){var n=('00'+m[1]).slice(-3),c=byNum(n);
  if(c){c.classList.add('hl');grid.insertBefore(c,grid.firstChild);history.replaceState(null,'',location.pathname+location.search);history.pushState({ff:n},'','#'+n);open(c)}
  else{history.replaceState(null,'',location.pathname+location.search);toast('Find #'+n+' isn\u2019t live yet. Here are today\u2019s finds.')}}
+})();</script>
+<script>(function(){
+var BASE=window.FF_PRICES_URL||'prices.json';
+function fresh(it){var t=Date.parse(it&&it.checked_at);var a=Date.now()-t;return isFinite(t)&&a<864e5&&a>-36e5}
+function ok(it){return it&&typeof it.price==='number'&&isFinite(it.price)&&it.price>0&&fresh(it)}
+function money(v){return 'S$'+v.toFixed(2)}
+function when(iso){var t=new Date(iso),o={timeZone:'Asia/Singapore'};try{var d=t.toLocaleDateString('en-GB',Object.assign({day:'numeric',month:'short'},o)),n=new Date().toLocaleDateString('en-GB',Object.assign({day:'numeric',month:'short'},o)),h=t.toLocaleTimeString('en-GB',Object.assign({hour:'2-digit',minute:'2-digit',hour12:false},o));return 'checked '+(d===n?h:d+' '+h)}catch(e){return ''}}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function pct(it){return (typeof it.original_price==='number'&&it.original_price>it.price&&it.discount_pct>=1&&it.discount_pct<=95)?Math.round(it.discount_pct):0}
+function fill(scope,it,from){
+ var p2=scope.querySelector('.pb2'),p3=scope.querySelector('.pb3'),ck=scope.querySelector('.chk2');if(!p2||!p3)return;
+ p2.textContent='';p3.textContent='';
+ p2.appendChild(el('span','pnow',(from?'from ':'')+money(it.price)));
+ if(!from&&typeof it.original_price==='number'&&it.original_price>it.price)p2.appendChild(el('span','pwas',money(it.original_price)));
+ var k=from?0:pct(it);if(k)p2.appendChild(el('span','ppct ppct-in','-'+k+'%'));
+ (Array.isArray(it.promo)?it.promo:[]).slice(0,2).forEach(function(s){if(typeof s==='string'&&s.length<=24)p3.appendChild(el('span','promo',s))});
+ if(typeof it.shipping_note==='string'&&it.shipping_note.length<=32)p3.appendChild(el('span','ship',it.shipping_note));
+ if(ck)ck.textContent=when(it.checked_at);
+ scope.classList.add('live');return k}
+function apply(d){if(!d||typeof d.items!=='object')return;Object.keys(d.items).forEach(function(n){if(!/^\d{3}$/.test(n))return;var it=d.items[n],card=document.getElementById('f'+n),pg=document.getElementById('pb');
+ var opts=it&&it.options&&typeof it.options==='object'?it.options:null,best=null;
+ if(opts){Object.keys(opts).forEach(function(key){var o=opts[key];if(!ok(o))return;if(!best||o.price<best.price)best=o;
+   document.querySelectorAll('a.opt[data-item="'+key+'"]').forEach(function(a){var s=a.querySelector('.opt-p');if(!s){s=el('span','opt-p');a.insertBefore(s,a.querySelector('.store'))}s.textContent=money(o.price)})})}
+ var use=opts?best:(ok(it)?it:null);if(!use)return;
+ if(card){var m=card.querySelector('.meta');if(m){var k=fill(m,use,!!opts);var f=card.querySelector('figure');if(k&&f&&!f.querySelector('.ppct-img')){f.appendChild(el('span','ppct ppct-img','-'+k+'%'))}}}
+ if(pg&&pg.dataset.num===n){fill(pg,use,!!opts);pg.hidden=false}})}
+try{fetch(BASE+(BASE.indexOf('?')<0?'?':'&')+'v='+Date.now(),{cache:'no-store',credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(apply).catch(function(){})}catch(e){}
 })();</script>
 </body>
 </html>
