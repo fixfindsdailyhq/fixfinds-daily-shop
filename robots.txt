@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fixfindsdailyhq.github.io/fixfinds-daily-shop/sitemap.xml
