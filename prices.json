@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T17:30:50+08:00",
+  "updated_at": "2026-12-23T08:37:48+08:00",
   "items": {
     "002": {
       "store": "aliexpress",
@@ -78,28 +78,17 @@
       "discount_pct": 48,
       "currency": "SGD",
       "promo": [
-        "Sale ends 24 Dec",
-        "Extra 5% off"
+        "Sale ends 24 Dec"
       ],
       "shipping_note": "S$1.99 shipping",
-      "checked_at": "2026-12-22T16:48:30+08:00",
+      "checked_at": "2026-12-23T08:37:00+08:00",
       "source_url_kind": "listing",
       "rating": 5.0,
-      "review_count": 1871,
+      "review_count": 1874,
       "sold_count": 6799,
       "ships_from": "SG",
       "sale_ends_at": "2026-12-24T23:59:00+08:00",
-      "free_shipping": false,
-      "options": {
-        "016-shopee": {
-          "store": "shopee",
-          "price": 54.0,
-          "price_from": true,
-          "currency": "SGD",
-          "checked_at": "2026-12-22T15:54:00+08:00",
-          "source_url_kind": "portal"
-        }
-      }
+      "free_shipping": false
     }
   }
 }
