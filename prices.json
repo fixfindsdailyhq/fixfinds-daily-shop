@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T08:37:48+08:00",
+  "updated_at": "2026-12-23T08:49:50+08:00",
   "items": {
     "002": {
       "store": "aliexpress",
@@ -11,11 +11,11 @@
         "New shopper price",
         "Free shipping"
       ],
-      "shipping_note": "Delivery 28 Dec - 4 Jan",
-      "checked_at": "2026-12-22T17:30:10+08:00",
+      "shipping_note": "Delivery 30 Dec - 5 Jan",
+      "checked_at": "2026-12-23T08:49:05+08:00",
       "source_url_kind": "listing",
       "rating": 4.4,
-      "review_count": 762,
+      "review_count": 759,
       "sold_count": 4000,
       "free_shipping": true,
       "options": {
@@ -26,7 +26,7 @@
           "discount_pct": 80,
           "currency": "SGD",
           "shipping_note": "S$17.85 shipping",
-          "checked_at": "2026-12-22T17:30:30+08:00",
+          "checked_at": "2026-12-23T08:49:20+08:00",
           "source_url_kind": "listing"
         }
       }
@@ -41,7 +41,7 @@
         "Buy 3 get 1% off"
       ],
       "shipping_note": "S$6.94 shipping",
-      "checked_at": "2026-12-22T17:29:30+08:00",
+      "checked_at": "2026-12-23T08:48:40+08:00",
       "source_url_kind": "listing",
       "rating": 4.9,
       "sold_count": 5000
