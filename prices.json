@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T08:49:50+08:00",
+  "updated_at": "2026-12-23T16:50:55+08:00",
   "items": {
     "002": {
       "store": "aliexpress",
@@ -12,7 +12,7 @@
         "Free shipping"
       ],
       "shipping_note": "Delivery 30 Dec - 5 Jan",
-      "checked_at": "2026-12-23T08:49:05+08:00",
+      "checked_at": "2026-12-23T16:49:50+08:00",
       "source_url_kind": "listing",
       "rating": 4.4,
       "review_count": 759,
@@ -81,10 +81,10 @@
         "Sale ends 24 Dec"
       ],
       "shipping_note": "S$1.99 shipping",
-      "checked_at": "2026-12-23T08:37:00+08:00",
+      "checked_at": "2026-12-23T16:50:00+08:00",
       "source_url_kind": "listing",
       "rating": 5.0,
-      "review_count": 1874,
+      "review_count": 1875,
       "sold_count": 6799,
       "ships_from": "SG",
       "sale_ends_at": "2026-12-24T23:59:00+08:00",
