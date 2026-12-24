@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T12:49:13+08:00",
+  "updated_at": "2026-12-24T12:50:37+08:00",
   "items": {
     "002": {
       "store": "aliexpress",
@@ -21,12 +21,12 @@
       "options": {
         "002-budget": {
           "store": "aliexpress",
-          "price": 8.16,
-          "original_price": 40.83,
+          "price": 8.17,
+          "original_price": 40.87,
           "discount_pct": 80,
           "currency": "SGD",
-          "shipping_note": "S$17.85 shipping",
-          "checked_at": "2026-12-23T08:49:20+08:00",
+          "shipping_note": "S$17.87 shipping",
+          "checked_at": "2026-12-24T12:50:15+08:00",
           "source_url_kind": "listing"
         }
       }
