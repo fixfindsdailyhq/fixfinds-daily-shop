@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T20:49:19+08:00",
+  "updated_at": "2026-12-28T08:48:59+08:00",
   "items": {
     "002": {
       "store": "aliexpress",
@@ -11,11 +11,11 @@
         "New shopper price",
         "Free shipping"
       ],
-      "shipping_note": "Delivery 4 - 8 Jan",
-      "checked_at": "2026-12-27T16:48:35+08:00",
+      "shipping_note": "Delivery 5 - 10 Jan",
+      "checked_at": "2026-12-28T08:48:43+08:00",
       "source_url_kind": "listing",
       "rating": 4.4,
-      "review_count": 734,
+      "review_count": 727,
       "sold_count": 4000,
       "free_shipping": true,
       "options": {
