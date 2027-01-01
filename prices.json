@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T08:48:47+08:00",
+  "updated_at": "2027-01-01T08:49:43+08:00",
   "items": {
     "002": {
       "store": "aliexpress",
@@ -98,7 +98,7 @@
       "discount_pct": 69,
       "currency": "SGD",
       "promo": [
-        "Limited New Year deal",
+        "Limited deal",
         "New shopper price"
       ],
       "shipping_note": "Delivery 8 - 11 Jan",
