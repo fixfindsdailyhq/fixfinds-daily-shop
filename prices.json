@@ -1,21 +1,21 @@
 {
-  "updated_at": "2027-01-01T20:49:03+08:00",
+  "updated_at": "2027-01-02T08:48:49+08:00",
   "items": {
     "002": {
       "store": "aliexpress",
-      "price": 9.19,
+      "price": 10.18,
       "original_price": 59.72,
-      "discount_pct": 85,
+      "discount_pct": 83,
       "currency": "SGD",
       "promo": [
-        "Limited deal",
+        "Welcome deal",
         "New shopper price"
       ],
-      "shipping_note": "Delivery 8 - 11 Jan",
-      "checked_at": "2027-01-01T12:48:47+08:00",
+      "shipping_note": "Delivery 9 - 13 Jan",
+      "checked_at": "2027-01-02T08:48:35+08:00",
       "source_url_kind": "listing",
       "rating": 4.4,
-      "review_count": 706,
+      "review_count": 699,
       "sold_count": 4000,
       "free_shipping": true,
       "options": {
